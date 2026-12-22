@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK Online Print & Pay</title>
+<style>
+:root{--navy:#14243b;--blue:#1769aa;--gold:#f4b942;--bg:#f3f6fa;--ink:#172033;--muted:#667085;--line:#dce3ec}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10233d,#1769aa);color:white;padding:22px 16px}
+.wrap{max-width:980px;margin:auto}.brand{font-size:25px;font-weight:800}.sub{margin-top:7px;color:#e7eff9;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button,.tab{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}
+.tab{background:#ffffff20;color:white}.tab.active{background:white;color:var(--navy)}
+main{max-width:980px;margin:22px auto;padding:0 14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #1d355710}
+h1{font-size:23px;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}label{font-weight:700;font-size:14px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:15px}
+.primary{background:var(--blue);color:white}.secondary{background:#e9f1f9;color:#164e7a}.gold{background:var(--gold);color:#322100}.full{width:100%}
+.summary{background:#f5f9fd;border:1px solid #d8e7f5;padding:14px;border-radius:10px;line-height:1.8}
+.notice{background:#fff7e5;border:1px solid #f2d48c;padding:12px;border-radius:10px;color:#684b08;font-size:13px;line-height:1.5}
+.hidden{display:none}.pill{display:inline-block;background:#e8f4ec;color:#176b37;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 7px;vertical-align:top}th{background:#f6f8fb}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:16px}table{font-size:12px}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">SK ONLINE PRINT & PAY</div>
+  <div class="sub">Scan • Upload • Pay • Collect Print at Shop</div>
+  <div class="sub">SK Computer Multiservices | Jama Masjid Chowk, Lonar | 9226140313</div>
+  <nav>
+    <button class="tab active" id="customerTab" onclick="showTab('customer')">Customer Order</button>
+    <button class="tab" id="adminTab" onclick="showTab('admin')">Shop Admin (Demo)</button>
+  </nav>
+</div></header>
+<main>
+<section id="customer">
+  <div class="card">
+    <h1>ऑनलाइन प्रिंट ऑर्डर करें</h1>
+    <p class="muted">अपनी फाइल चुनें, प्रिंट की जानकारी भरें और ऑर्डर सबमिट करें। दुकान से प्रिंट प्राप्त करें।</p>
+    <div class="notice"><b>डेमो सूचना:</b> यह शुरुआती वेबसाइट नमूना है। अभी फाइल वास्तव में दुकान तक अपलोड नहीं होती और PhonePe पेमेंट सक्रिय नहीं है। असली ग्राहक ऑर्डर लेने से पहले सुरक्षित सर्वर और PhonePe Payment Gateway जोड़ना जरूरी है।</div>
+    <form id="orderForm">
+      <div class="grid">
+        <div class="field"><label for="custName">ग्राहक का नाम *</label><input id="custName" required maxlength="80" placeholder="अपना नाम"></div>
+        <div class="field"><label for="custPhone">मोबाइल नंबर *</label><input id="custPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+      </div>
+      <div class="field"><label for="docFile">PDF / फोटो फाइल चुनें *</label><input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png" required><div class="muted">डेमो में केवल फाइल का नाम दिखेगा; फाइल सर्वर पर नहीं भेजी जाती।</div></div>
+      <div class="grid">
+        <div class="field"><label for="printType">प्रिंट प्रकार</label><select id="printType"><option value="bw">Black & White — ₹2 प्रति पेज</option><option value="color">Colour — ₹10 प्रति पेज</option></select></div>
+        <div class="field"><label for="paper">पेपर साइज</label><select id="paper"><option>A4</option><option>A3 (रेट दुकान से पुष्टि करें)</option></select></div>
+        <div class="field"><label for="pages">पेज की संख्या *</label><input id="pages" type="number" min="1" max="500" value="1" required></div>
+        <div class="field"><label for="copies">कॉपी की संख्या</label><input id="copies" type="number" min="1" max="100" value="1" required></div>
+      </div>
+      <div class="field"><label for="notes">विशेष निर्देश (वैकल्पिक)</label><input id="notes" maxlength="200" placeholder="जैसे single side / urgent"></div>
+      <div class="summary" id="priceBox">अनुमानित चार्ज: ₹2</div>
+      <p class="muted">रेट शुरुआती सुझाव हैं: B&W ₹2 और Colour ₹10 प्रति पेज। दुकान अपनी लागत के अनुसार इन्हें बदल सकती है। A3 का रेट अभी तय नहीं है।</p>
+      <button class="primary full" type="submit">डेमो ऑर्डर सबमिट करें</button>
+    </form>
+    <div id="orderResult" class="summary hidden" style="margin-top:14px"></div>
+  </div>
+</section>
+<section id="admin" class="hidden">
+  <div class="card">
+    <h1>Shop Admin — Demo Panel</h1>
+    <div class="notice">यह केवल इसी ब्राउज़र में सेव हुए डेमो ऑर्डर दिखाता है। इसमें लॉगिन सुरक्षा, सर्वर स्टोरेज या वास्तविक प्रिंट फाइल उपलब्ध नहीं है।</div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field"><label for="adminPin">Demo PIN</label><input id="adminPin" type="password" placeholder="PIN दर्ज करें"></div>
+      <div class="field" style="justify-content:end"><button class="secondary" onclick="unlockAdmin()">ऑर्डर देखें</button></div>
+    </div>
+    <div id="adminOrders" class="hidden"></div>
+  </div>
+</section>
+</main>
+<footer>SK Computer Multiservices • Jama Masjid Chowk, Lonar • 9226140313</footer>
+<script>
+const $=id=>document.getElementById(id);
+function showTab(which){
+  $('customer').classList.toggle('hidden',which!=='customer');
+  $('admin').classList.toggle('hidden',which!=='admin');
+  $('customerTab').classList.toggle('active',which==='customer');
+  $('adminTab').classList.toggle('active',which==='admin');
+}
+function price(){
+  const rate=$('printType').value==='color'?10:2;
+  const pages=Math.max(1,Number($('pages').value)||1);
+  const copies=Math.max(1,Number($('copies').value)||1);
+  $('priceBox').textContent='अनुमानित चार्ज: ₹'+(rate*pages*copies)+' ('+pages+' पेज × '+copies+' कॉपी × ₹'+rate+')';
+}
+['printType','pages','copies'].forEach(id=>$(id).addEventListener('input',price));
+price();
+$('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=$('docFile').files[0]; const phone=$('custPhone').value.trim();
+ if(!/^[0-9]{10}$/.test(phone)){alert('कृपया सही 10 अंकों का मोबाइल नंबर भरें।');return;}
+ if(!f){alert('कृपया फाइल चुनें।');return;}
+ const rate=$('printType').value==='color'?10:2;
+ const pages=Number($('pages').value),copies=Number($('copies').value);
+ const order={id:'SK'+Date.now().toString().slice(-8),name:$('custName').value.trim(),phone,file:f.name,type:$('printType').value,paper:$('paper').value,pages,copies,amount:rate*pages*copies,notes:$('notes').value,status:'Demo / Not Paid',created:new Date().toLocaleString('en-IN')};
+ const orders=JSON.parse(localStorage.getItem('sk_demo_orders')||'[]');orders.unshift(order);localStorage.setItem('sk_demo_orders',JSON.stringify(orders));
+ $('orderResult').classList.remove('hidden');
+ $('orderResult').innerHTML='<b>डेमो ऑर्डर बन गया: '+order.id+'</b><br>अनुमानित चार्ज: ₹'+order.amount+'<br><b>अभी पेमेंट न करें:</b> PhonePe इस डेमो में जुड़ा नहीं है। यह ऑर्डर केवल इसी ब्राउज़र के Admin Demo में दिखेगा।';
+ $('orderForm').reset();price();
+});
+function unlockAdmin(){
+ if($('adminPin').value!=='2468'){alert('डेमो PIN सही नहीं है।');return;}
+ $('adminOrders').classList.remove('hidden');
+ const orders=JSON.parse(localStorage.getItem('sk_demo_orders')||'[]');
+ if(!orders.length){$('adminOrders').innerHTML='<p class="muted">अभी कोई डेमो ऑर्डर नहीं है।</p>';return;}
+ $('adminOrders').innerHTML='<h2 style="margin-top:18px">डेमो ऑर्डर सूची</h2><p class="muted">Demo PIN: 2468 (यह सुरक्षित लॉगिन नहीं है।)</p><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>File</th><th>Print</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+orders.map(o=>'<tr><td>'+o.id+'<br><small>'+o.created+'</small></td><td>'+escapeHtml(o.name)+'<br>'+escapeHtml(o.phone)+'</td><td>'+escapeHtml(o.file)+'</td><td>'+o.type.toUpperCase()+'<br>'+o.pages+' pages × '+o.copies+' copies<br>'+o.paper+'</td><td>₹'+o.amount+'</td><td>'+o.status+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
