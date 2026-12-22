@@ -39,8 +39,23 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
     <h1>ऑनलाइन प्रिंट ऑर्डर करें</h1>
     <p class="muted">अपनी फाइल चुनें, प्रिंट की जानकारी भरें और ऑर्डर सबमिट करें। दुकान से प्रिंट प्राप्त करें।</p>
     <div class="notice"><b>डेमो सूचना:</b> यह शुरुआती वेबसाइट नमूना है। अभी फाइल वास्तव में दुकान तक अपलोड नहीं होती और PhonePe पेमेंट सक्रिय नहीं है। असली ग्राहक ऑर्डर लेने से पहले सुरक्षित सर्वर और PhonePe Payment Gateway जोड़ना जरूरी है।</div>
+   <h2>Pay with PhonePe</h2>
+
+<img src="phonepe-qr.png"
+     alt="PhonePe Payment QR"
+     width="250">
+
+<p>पेमेंट करने के बाद Transaction ID भरें।</p>
+
+<label>Transaction ID</label>
+<input type="text" id="transactionId"
+       placeholder="Enter UTR / Transaction ID">
+
+<button type="button" onclick="alert('Payment verification pending')">
+Submit Payment Details
+</button>
     <form id="orderForm">
-      <div class="grid">
+      <div class="grid"
         <div class="field"><label for="custName">ग्राहक का नाम *</label><input id="custName" required maxlength="80" placeholder="अपना नाम"></div>
         <div class="field"><label for="custPhone">मोबाइल नंबर *</label><input id="custPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"></div>
       </div>
