@@ -4,121 +4,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SK Online Print & Pay</title>
+<title>SK All in 1 Solution</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172033}
-header{background:linear-gradient(120deg,#10233d,#1769aa);color:white;padding:22px}
-.wrap,main{max-width:980px;margin:auto}
-.brand{font-size:25px;font-weight:bold}
-.sub{margin-top:7px;font-size:14px}
-nav{display:flex;gap:8px;margin-top:16px}
-button{border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer}
-.tab{background:#ffffff25;color:white}
-.tab.active{background:white;color:#14243b}
-main{padding:20px 14px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;border:1px solid #dce3ec}
-h1{font-size:23px}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#10233d,#1769aa);color:white;padding:25px 15px}
+.wrap{max-width:950px;margin:auto}
+.brand{font-size:27px;font-weight:bold}
+header p{font-size:14px;line-height:1.6}
+nav{display:flex;gap:10px;margin-top:15px}
+button{border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.tab{background:#ffffff30;color:white}
+.tab.active{background:white;color:#123}
+main{max-width:950px;margin:auto;padding:18px 12px}
+.card{background:white;padding:20px;border-radius:13px;margin-bottom:17px;border:1px solid #ddd}
+h2{font-size:22px}
+.field{margin-bottom:15px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
-label{font-weight:bold;font-size:14px}
-input,select{padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;width:100%}
 .primary{background:#1769aa;color:white}
-.secondary{background:#e9f1f9;color:#164e7a}
+.secondary{background:#e8f0fa;color:#123}
 .full{width:100%}
-.summary{background:#f1f7fc;padding:14px;border-radius:9px;margin:12px 0}
-.notice{background:#fff7e5;padding:12px;border-radius:9px;font-size:13px}
+.summary{padding:15px;background:#eff7ff;border-radius:8px;margin:14px 0}
+.muted{font-size:13px;color:#667085;line-height:1.5}
 .hidden{display:none}
-.muted{color:#667085;font-size:13px;line-height:1.5}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}
 td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
 footer{text-align:center;padding:20px;color:#667085}
-@media(max-width:600px){.grid{grid-template-columns:1fr}table{font-size:11px}}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.brand{font-size:22px}
+.card{padding:14px}
+table{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="wrap">
-<div class="brand">SK ONLINE PRINT & PAY</div>
-<div class="sub">Scan • Upload • Pay • Collect Print at Shop</div>
-<div class="sub">SK Computer Multiservices | Jama Masjid Chowk, Lonar | 9226140313</div>
+<div class="brand">SK ALL IN 1 SOLUTION</div>
+<p>Scan • Upload • Pay • Collect Print at Shop</p>
+<p>SK Computer Multiservices<br>
+Jama Masjid Chowk, Lonar<br>
+Mobile: 9226140313</p>
+
 <nav>
-<button class="tab active" id="customerTab" onclick="showTab('customer')">Customer Order</button>
-<button class="tab" id="adminTab" onclick="showTab('admin')">Shop Admin</button>
+<button class="tab active" id="customerTab"
+onclick="showTab('customer')">Customer Order</button>
+
+<button class="tab" id="adminTab"
+onclick="showTab('admin')">Shop Admin</button>
 </nav>
 </div>
 </header>
 
 <main>
+
 <section id="customer">
 <div class="card">
-<h1>ऑनलाइन प्रिंट ऑर्डर करें</h1>
-<p class="muted">फाइल अपलोड करें और दुकान से प्रिंट प्राप्त करें।</p>
+<h2>ऑनलाइन प्रिंट ऑर्डर करें</h2>
+<p class="muted">PDF या फोटो अपलोड करें। प्रिंट दुकान से प्राप्त करें।</p>
 
 <form id="orderForm">
+
 <div class="field">
 <label>ग्राहक का नाम *</label>
 <input id="custName" required maxlength="80">
 </div>
+
 <div class="field">
 <label>मोबाइल नंबर *</label>
-<input id="custPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10">
+<input id="custPhone" required maxlength="10"
+inputmode="numeric" pattern="[0-9]{10}">
 </div>
+
 <div class="field">
-<label>PDF / फोटो फाइल *</label>
-<input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
-<p class="muted">अधिकतम फाइल साइज 10 MB</p>
+<label>PDF / फोटो अपलोड करें *</label>
+<input id="docFile" type="file"
+accept=".pdf,.jpg,.jpeg,.png" required>
+<p class="muted">अधिकतम 10 MB</p>
 </div>
+
 <div class="grid">
 <div class="field">
 <label>प्रिंट प्रकार</label>
 <select id="printType">
-<option value="bw">Black & White — ₹2</option>
-<option value="color">Colour — ₹10</option>
+<option value="bw">Black & White - ₹2</option>
+<option value="color">Colour - ₹10</option>
 </select>
 </div>
+
 <div class="field">
-<label>पेपर</label>
+<label>पेपर साइज</label>
 <select id="paper">
 <option>A4</option>
 <option>A3</option>
 </select>
 </div>
+
 <div class="field">
 <label>पेज</label>
-<input id="pages" type="number" min="1" max="500" value="1">
+<input id="pages" type="number" min="1" max="500" value="1" required>
 </div>
+
 <div class="field">
 <label>कॉपी</label>
-<input id="copies" type="number" min="1" max="100" value="1">
+<input id="copies" type="number" min="1" max="100" value="1" required>
 </div>
 </div>
+
 <div class="field">
 <label>विशेष निर्देश</label>
 <input id="notes" maxlength="200">
 </div>
-<div class="summary" id="priceBox">अनुमानित चार्ज ₹2</div>
-<button class="primary full" id="submitBtn" type="submit">ऑर्डर सबमिट करें</button>
+
+<div class="summary" id="priceBox">
+अनुमानित चार्ज: ₹2
+</div>
+
+<button class="primary full" id="submitBtn" type="submit">
+ऑर्डर सबमिट करें
+</button>
 </form>
+
 <div id="orderResult" class="summary hidden"></div>
 </div>
 </section>
 
 <section id="admin" class="hidden">
 <div class="card">
-<h1>Shop Admin Login</h1>
+<h2>Shop Admin Login</h2>
+
 <div id="loginBox">
 <div class="field">
 <label>Admin Email</label>
-<input id="adminEmail" type="email">
+<input id="adminEmail" type="email" required>
 </div>
+
 <div class="field">
 <label>Password</label>
-<input id="adminPassword" type="password">
+<input id="adminPassword" type="password" required>
 </div>
+
 <button class="primary full" onclick="adminLogin()">Login</button>
 </div>
+
 <div id="adminPanel" class="hidden">
 <p id="adminInfo" class="muted"></p>
 <button class="secondary" onclick="loadOrders()">Refresh Orders</button>
@@ -127,213 +161,311 @@ footer{text-align:center;padding:20px;color:#667085}
 </div>
 </div>
 </section>
+
 </main>
 
-<footer>SK Computer Multiservices • Lonar • 9226140313</footer>
+<footer>
+SK All in 1 Solution | Lonar | 9226140313
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = "https://izjmmqcjcwllporzmoen.supabase.co";
-const SUPABASE_KEY = "sb_publishable_4AdO3B-tajEh_4qqj7y2qg_7ZLo3mSS";
-const ADMIN_UID = "769dc980-e93d-42c0-b12f-ede5dc0b950c";
+const SUPABASE_URL =
+"https://izjmmqcjcwllporzmoen.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_4AdO3B-tajEh_4qqj7y2qg_7ZLo3mSS";
+
+const ADMIN_UID =
+"769dc980-e93d-42c0-b12f-ede5dc0b950c";
+
 const BUCKET = "customer-files";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
 const $ = id => document.getElementById(id);
 
 function showTab(which){
-  $('customer').classList.toggle('hidden',which!=='customer');
-  $('admin').classList.toggle('hidden',which!=='admin');
-  $('customerTab').classList.toggle('active',which==='customer');
-  $('adminTab').classList.toggle('active',which==='admin');
+$("customer").classList.toggle("hidden",which!=="customer");
+$("admin").classList.toggle("hidden",which!=="admin");
+$("customerTab").classList.toggle("active",which==="customer");
+$("adminTab").classList.toggle("active",which==="admin");
 }
 
 function price(){
-  const rate=$('printType').value==='color'?10:2;
-  const pages=Number($('pages').value)||1;
-  const copies=Number($('copies').value)||1;
-  $('priceBox').textContent='अनुमानित चार्ज: ₹'+rate*pages*copies;
+const rate=$("printType").value==="color"?10:2;
+const pages=Number($("pages").value);
+const copies=Number($("copies").value);
+
+$("priceBox").textContent=
+"अनुमानित चार्ज: ₹"+rate*pages*copies;
 }
-['printType','pages','copies'].forEach(id=>$(id).addEventListener('input',price));
-price();
 
-$('orderForm').addEventListener('submit',async e=>{
- e.preventDefault();
-
- const btn=$('submitBtn');
- const file=$('docFile').files[0];
- const phone=$('custPhone').value.trim();
-
- if(!/^[0-9]{10}$/.test(phone)){
-   alert('सही 10 अंकों का मोबाइल नंबर डालें।');return;
- }
- if(!file || file.size>10*1024*1024){
-   alert('फाइल चुनें। अधिकतम साइज 10 MB है।');return;
- }
-
- btn.disabled=true;
- btn.textContent='Uploading...';
-
- try{
-   const ext=file.name.split('.').pop().toLowerCase();
-   if(!['pdf','jpg','jpeg','png'].includes(ext)){
-     throw new Error('केवल PDF, JPG और PNG फाइल स्वीकार हैं।');
-   }
-
-   const id='SK'+Date.now();
-   const path=id+'/'+crypto.randomUUID()+'.'+ext;
-
-   const {error:uploadError}=await db.storage
-     .from(BUCKET)
-     .upload(path,file,{contentType:file.type,upsert:false});
-
-   if(uploadError) throw uploadError;
-
-   const rate=$('printType').value==='color'?10:2;
-   const pages=Number($('pages').value);
-   const copies=Number($('copies').value);
-
-   const order={
-     id:id,
-     customer_name:$('custName').value.trim(),
-     customer_phone:phone,
-     file_name:file.name,
-     file_path:path,
-     print_type:$('printType').value,
-     paper_size:$('paper').value,
-     pages:pages,
-     copies:copies,
-     amount:rate*pages*copies,
-     notes:$('notes').value.trim(),
-     status:'New'
-   };
-
-   const {error:orderError}=await db.from('orders').insert(order);
-   if(orderError){
-     await db.storage.from(BUCKET).remove([path]);
-     throw orderError;
-   }
-
-   $('orderResult').classList.remove('hidden');
-   $('orderResult').textContent=
-     'ऑर्डर सफलतापूर्वक बन गया! Order ID: '+id+
-     ' | Amount: ₹'+order.amount+
-     ' | Status: New. दुकान से प्रिंट लेने से पहले भुगतान की पुष्टि करें।';
-
-   $('orderForm').reset();
-   price();
-
- }catch(err){
-   alert('Order Error: '+err.message);
- }finally{
-   btn.disabled=false;
-   btn.textContent='ऑर्डर सबमिट करें';
- }
+["printType","pages","copies"].forEach(id=>{
+$(id).addEventListener("input",price);
 });
 
+price();
+
+$("orderForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const btn=$("submitBtn");
+const file=$("docFile").files[0];
+const phone=$("custPhone").value.trim();
+
+let step="File Upload";
+let uploadedPath=null;
+
+try{
+
+if(!/^[0-9]{10}$/.test(phone)){
+throw new Error("सही 10 अंकों का मोबाइल नंबर डालें");
+}
+
+if(!file || file.size>10*1024*1024){
+throw new Error("फाइल चुनें। अधिकतम साइज 10 MB है");
+}
+
+const pages=Number($("pages").value);
+const copies=Number($("copies").value);
+
+if(!Number.isInteger(pages)||pages<1||pages>500||
+!Number.isInteger(copies)||copies<1||copies>100){
+throw new Error("पेज और कॉपी की संख्या सही डालें");
+}
+
+const ext=file.name.split(".").pop().toLowerCase();
+
+if(!["pdf","jpg","jpeg","png"].includes(ext)){
+throw new Error("केवल PDF, JPG और PNG स्वीकार हैं");
+}
+
+btn.disabled=true;
+btn.textContent="Uploading...";
+
+const id="SK"+Date.now();
+const path=id+"/"+crypto.randomUUID()+"."+ext;
+
+const {error:uploadError}=await db.storage
+.from(BUCKET)
+.upload(path,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(uploadError) throw uploadError;
+
+uploadedPath=path;
+
+const rate=$("printType").value==="color"?10:2;
+
+const order={
+id:id,
+customer_name:$("custName").value.trim(),
+customer_phone:phone,
+file_name:file.name,
+file_path:path,
+print_type:$("printType").value,
+paper_size:$("paper").value,
+pages:pages,
+copies:copies,
+amount:rate*pages*copies,
+notes:$("notes").value.trim(),
+status:"New"
+};
+
+step="Order Insert";
+
+const {error:orderError}=await db
+.from("orders")
+.insert(order);
+
+if(orderError) throw orderError;
+
+$("orderResult").classList.remove("hidden");
+$("orderResult").textContent=
+"ऑर्डर सफल हुआ! Order ID: "+id+
+" | Amount: ₹"+order.amount+
+" | Status: New";
+
+$("orderForm").reset();
+price();
+
+}catch(err){
+
+console.error(step,err);
+
+$("orderResult").classList.remove("hidden");
+$("orderResult").textContent=
+step+" Error: "+err.message;
+
+alert(step+" Error: "+err.message);
+
+}finally{
+btn.disabled=false;
+btn.textContent="ऑर्डर सबमिट करें";
+}
+
+});
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
 async function adminLogin(){
- const email=$('adminEmail').value.trim();
- const password=$('adminPassword').value;
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
+const email=$("adminEmail").value.trim();
+const password=$("adminPassword").value;
 
- if(error){alert('Login Error: '+error.message);return;}
+const {data,error}=await db.auth.signInWithPassword({
+email,password
+});
 
- if(data.user.id!==ADMIN_UID){
-   await db.auth.signOut();
-   alert('यह Admin Account अधिकृत नहीं है।');
-   return;
- }
+if(error){
+alert("Login Error: "+error.message);
+return;
+}
 
- $('loginBox').classList.add('hidden');
- $('adminPanel').classList.remove('hidden');
- $('adminInfo').textContent='Admin Login Successful';
- loadOrders();
+if(data.user.id!==ADMIN_UID){
+await db.auth.signOut();
+alert("यह Admin Account अधिकृत नहीं है");
+return;
+}
+
+$("loginBox").classList.add("hidden");
+$("adminPanel").classList.remove("hidden");
+$("adminInfo").textContent="Admin Login Successful";
+
+await loadOrders();
 }
 
 async function loadOrders(){
- const {data:auth}=await db.auth.getUser();
- if(!auth.user || auth.user.id!==ADMIN_UID){
-   alert('Admin Login जरूरी है।');return;
- }
 
- const {data,error}=await db.from('orders')
-   .select('*').order('created_at',{ascending:false});
+const {data:auth}=await db.auth.getUser();
 
- if(error){alert(error.message);return;}
-
- const box=$('adminOrders');
- if(!data.length){box.innerHTML='<p>अभी कोई ऑर्डर नहीं है।</p>';return;}
-
- box.innerHTML='<h2>Customer Orders</h2><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>File</th><th>Details</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
- data.map(o=>`
- <tr>
- <td>${esc(o.id)}</td>
- <td>${esc(o.customer_name)}<br>${esc(o.customer_phone)}</td>
- <td>${esc(o.file_name)}</td>
- <td>${esc(o.print_type)}<br>${o.pages} pages × ${o.copies}<br>${esc(o.paper_size)}</td>
- <td>₹${o.amount}</td>
- <td>${esc(o.status)}</td>
- <td>
- <button class="secondary" onclick="downloadFile('${esc(o.id)}')">Download</button>
- <select onchange="updateStatus('${esc(o.id)}',this.value)">
- <option value="New" ${o.status==='New'?'selected':''}>New</option>
- <option value="Printing" ${o.status==='Printing'?'selected':''}>Printing</option>
- <option value="Completed" ${o.status==='Completed'?'selected':''}>Completed</option>
- </select>
- </td>
- </tr>`).join('')+'</tbody></table></div>';
+if(!auth.user||auth.user.id!==ADMIN_UID){
+alert("Admin Login जरूरी है");
+return;
 }
 
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+const {data,error}=await db.from("orders")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+alert("Orders Error: "+error.message);
+return;
+}
+
+const box=$("adminOrders");
+
+if(!data.length){
+box.innerHTML="<p>अभी कोई ऑर्डर नहीं है।</p>";
+return;
+}
+
+box.innerHTML=
+"<h2>Customer Orders</h2>"+
+"<div style='overflow-x:auto'><table>"+
+"<tr><th>Order</th><th>Customer</th><th>File</th><th>Amount</th><th>Status</th><th>Action</th></tr>"+
+data.map(o=>`
+<tr>
+<td>${esc(o.id)}</td>
+<td>${esc(o.customer_name)}<br>${esc(o.customer_phone)}</td>
+<td>${esc(o.file_name)}</td>
+<td>₹${esc(o.amount)}</td>
+<td>${esc(o.status)}</td>
+<td>
+<button class="secondary"
+onclick="downloadFile('${esc(o.id)}')">Download</button>
+<select onchange="updateStatus('${esc(o.id)}',this.value)">
+<option value="New" ${o.status==="New"?"selected":""}>New</option>
+<option value="Printing" ${o.status==="Printing"?"selected":""}>Printing</option>
+<option value="Completed" ${o.status==="Completed"?"selected":""}>Completed</option>
+</select>
+</td>
+</tr>
+`).join("")+
+"</table></div>";
 }
 
 async function downloadFile(id){
- const {data:auth}=await db.auth.getUser();
- if(!auth.user || auth.user.id!==ADMIN_UID){
-   alert('Admin access जरूरी है।');return;
- }
 
- const {data:order,error}=await db.from('orders')
-   .select('file_path,file_name').eq('id',id).single();
+const {data:auth}=await db.auth.getUser();
 
- if(error){alert(error.message);return;}
+if(!auth.user||auth.user.id!==ADMIN_UID){
+alert("Admin access जरूरी है");
+return;
+}
 
- const {data,error:downloadError}=await db.storage
-   .from(BUCKET).createSignedUrl(order.file_path,60);
+const {data:order,error}=await db.from("orders")
+.select("file_path,file_name")
+.eq("id",id)
+.single();
 
- if(downloadError){alert(downloadError.message);return;}
+if(error){
+alert(error.message);
+return;
+}
 
- const a=document.createElement('a');
- a.href=data.signedUrl;
- a.download=order.file_name;
- a.target='_blank';
- a.click();
+const {data,error:downloadError}=await db.storage
+.from(BUCKET)
+.createSignedUrl(order.file_path,60);
+
+if(downloadError){
+alert(downloadError.message);
+return;
+}
+
+const a=document.createElement("a");
+a.href=data.signedUrl;
+a.download=order.file_name;
+a.target="_blank";
+a.click();
 }
 
 async function updateStatus(id,status){
- const {data:auth}=await db.auth.getUser();
- if(!auth.user || auth.user.id!==ADMIN_UID){
-   alert('Admin access जरूरी है।');return;
- }
 
- const {error}=await db.from('orders')
-   .update({status}).eq('id',id);
+const {data:auth}=await db.auth.getUser();
 
- if(error){alert(error.message);return;}
- alert('Order Status Updated');
- loadOrders();
+if(!auth.user||auth.user.id!==ADMIN_UID){
+alert("Admin access जरूरी है");
+return;
+}
+
+const {error}=await db.from("orders")
+.update({status})
+.eq("id",id);
+
+if(error){
+alert("Update Error: "+error.message);
+return;
+}
+
+alert("Order Status Updated");
+await loadOrders();
 }
 
 async function adminLogout(){
- await db.auth.signOut();
- $('loginBox').classList.remove('hidden');
- $('adminPanel').classList.add('hidden');
- $('adminPassword').value='';
+
+await db.auth.signOut();
+
+$("loginBox").classList.remove("hidden");
+$("adminPanel").classList.add("hidden");
+$("adminPassword").value="";
 }
 </script>
+
 </body>
 </html>
