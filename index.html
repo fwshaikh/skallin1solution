@@ -15,6 +15,7 @@ header{background:linear-gradient(120deg,#10233d,#1769aa);color:white;padding:25
 header p{font-size:14px;line-height:1.6}
 nav{display:flex;gap:10px;margin-top:15px}
 button{border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .tab{background:#ffffff30;color:white}
 .tab.active{background:white;color:#123}
 main{max-width:950px;margin:auto;padding:18px 12px}
@@ -32,6 +33,9 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;
 .hidden{display:none}
 table{border-collapse:collapse;width:100%;font-size:13px}
 td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
+.qrbox{text-align:center;padding:18px;background:#f8fafc;border:1px solid #dce5ef;border-radius:12px;margin-top:15px}
+#qrcode{display:flex;justify-content:center;margin:15px auto}
+#qrcode img{max-width:220px}
 footer{text-align:center;padding:20px;color:#667085}
 @media(max-width:600px){
 .grid{grid-template-columns:1fr}
@@ -55,7 +59,6 @@ Mobile: 9226140313</p>
 <nav>
 <button class="tab active" id="customerTab"
 onclick="showTab('customer')">Customer Order</button>
-
 <button class="tab" id="adminTab"
 onclick="showTab('admin')">Shop Admin</button>
 </nav>
@@ -132,6 +135,23 @@ accept=".pdf,.jpg,.jpeg,.png" required>
 </form>
 
 <div id="orderResult" class="summary hidden"></div>
+
+<div id="paymentBox" class="qrbox hidden">
+<h2>PhonePe QR Payment</h2>
+<p>अपना PhonePe ऐप खोलकर QR Code स्कैन करें।</p>
+<h2 id="paymentAmount"></h2>
+<div id="qrcode"></div>
+<p><b>UPI ID:</b> Q007330009@ybl</p>
+<a id="upiLink" href="#" class="primary"
+style="display:inline-block;padding:12px;border-radius:8px;color:white;text-decoration:none">
+UPI App से पेमेंट करें
+</a>
+<p class="muted">
+पेमेंट करने के बाद दुकान द्वारा पुष्टि की जाएगी।
+आपका ऑर्डर तब तक Payment Pending रहेगा।
+</p>
+</div>
+
 </div>
 </section>
 
@@ -142,14 +162,12 @@ accept=".pdf,.jpg,.jpeg,.png" required>
 <div id="loginBox">
 <div class="field">
 <label>Admin Email</label>
-<input id="adminEmail" type="email" required>
+<input id="adminEmail" type="email">
 </div>
-
 <div class="field">
 <label>Password</label>
-<input id="adminPassword" type="password" required>
+<input id="adminPassword" type="password">
 </div>
-
 <button class="primary full" onclick="adminLogin()">Login</button>
 </div>
 
@@ -169,6 +187,7 @@ SK All in 1 Solution | Lonar | 9226140313
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
 const SUPABASE_URL =
@@ -181,6 +200,9 @@ const ADMIN_UID =
 "769dc980-e93d-42c0-b12f-ede5dc0b950c";
 
 const BUCKET = "customer-files";
+
+const UPI_ID = "Q007330009@ybl";
+const UPI_NAME = "SK All in 1 Solution";
 
 const db = window.supabase.createClient(
 SUPABASE_URL,
@@ -201,7 +223,7 @@ const rate=$("printType").value==="color"?10:2;
 const pages=Number($("pages").value);
 const copies=Number($("copies").value);
 
-$("priceBox").textContent=
+$("priceBox").textContent =
 "अनुमानित चार्ज: ₹"+rate*pages*copies;
 }
 
@@ -211,6 +233,33 @@ $(id).addEventListener("input",price);
 
 price();
 
+function showPaymentQR(amount,orderId){
+$("paymentBox").classList.remove("hidden");
+$("paymentAmount").textContent="कुल पेमेंट: ₹"+amount;
+$("qrcode").innerHTML="";
+
+const upiURL =
+"upi://pay?pa="+encodeURIComponent(UPI_ID)+
+"&pn="+encodeURIComponent(UPI_NAME)+
+"&am="+encodeURIComponent(amount.toFixed(2))+
+"&cu=INR"+
+"&tn="+encodeURIComponent("Order "+orderId);
+
+new QRCode($("qrcode"),{
+text:upiURL,
+width:220,
+height:220,
+correctLevel:QRCode.CorrectLevel.H
+});
+
+$("upiLink").href=upiURL;
+
+$("paymentBox").scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+}
+
 $("orderForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
@@ -219,7 +268,6 @@ const file=$("docFile").files[0];
 const phone=$("custPhone").value.trim();
 
 let step="File Upload";
-let uploadedPath=null;
 
 try{
 
@@ -260,9 +308,8 @@ upsert:false
 
 if(uploadError) throw uploadError;
 
-uploadedPath=path;
-
 const rate=$("printType").value==="color"?10:2;
+const amount=rate*pages*copies;
 
 const order={
 id:id,
@@ -274,9 +321,10 @@ print_type:$("printType").value,
 paper_size:$("paper").value,
 pages:pages,
 copies:copies,
-amount:rate*pages*copies,
+amount:amount,
 notes:$("notes").value.trim(),
-status:"New"
+status:"New",
+payment_status:"Pending"
 };
 
 step="Order Insert";
@@ -290,11 +338,13 @@ if(orderError) throw orderError;
 $("orderResult").classList.remove("hidden");
 $("orderResult").textContent=
 "ऑर्डर सफल हुआ! Order ID: "+id+
-" | Amount: ₹"+order.amount+
-" | Status: New";
+" | Amount: ₹"+amount+
+" | Payment: Pending";
 
 $("orderForm").reset();
 price();
+
+showPaymentQR(amount,id);
 
 }catch(err){
 
@@ -310,7 +360,6 @@ alert(step+" Error: "+err.message);
 btn.disabled=false;
 btn.textContent="ऑर्डर सबमिट करें";
 }
-
 });
 
 function esc(s){
@@ -378,26 +427,66 @@ return;
 box.innerHTML=
 "<h2>Customer Orders</h2>"+
 "<div style='overflow-x:auto'><table>"+
-"<tr><th>Order</th><th>Customer</th><th>File</th><th>Amount</th><th>Status</th><th>Action</th></tr>"+
+"<tr><th>Order</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Order Status</th><th>Action</th></tr>"+
 data.map(o=>`
 <tr>
 <td>${esc(o.id)}</td>
-<td>${esc(o.customer_name)}<br>${esc(o.customer_phone)}</td>
-<td>${esc(o.file_name)}</td>
+<td>${esc(o.customer_name)}<br>${esc(o.customer_phone)}<br>${esc(o.file_name)}</td>
 <td>₹${esc(o.amount)}</td>
-<td>${esc(o.status)}</td>
 <td>
-<button class="secondary"
-onclick="downloadFile('${esc(o.id)}')">Download</button>
+<b>${esc(o.payment_status||"Pending")}</b>
+<select onchange="updatePaymentStatus('${esc(o.id)}',this.value)">
+<option value="Pending" ${(o.payment_status||"Pending")==="Pending"?"selected":""}>Pending</option>
+<option value="Paid" ${o.payment_status==="Paid"?"selected":""}>Paid</option>
+</select>
+</td>
+<td>
+${esc(o.status)}
 <select onchange="updateStatus('${esc(o.id)}',this.value)">
 <option value="New" ${o.status==="New"?"selected":""}>New</option>
 <option value="Printing" ${o.status==="Printing"?"selected":""}>Printing</option>
 <option value="Completed" ${o.status==="Completed"?"selected":""}>Completed</option>
 </select>
 </td>
+<td>
+<button class="secondary"
+onclick="downloadFile('${esc(o.id)}')">Download</button>
+</td>
 </tr>
 `).join("")+
 "</table></div>";
+}
+
+async function updatePaymentStatus(id,status){
+
+const {data:auth}=await db.auth.getUser();
+
+if(!auth.user||auth.user.id!==ADMIN_UID){
+alert("Admin access जरूरी है");
+return;
+}
+
+if(status==="Paid"){
+const confirmPaid=confirm(
+"क्या आपने PhonePe Business में इस ऑर्डर का पेमेंट चेक कर लिया है?"
+);
+if(!confirmPaid){
+await loadOrders();
+return;
+}
+}
+
+const {error}=await db.from("orders")
+.update({payment_status:status})
+.eq("id",id);
+
+if(error){
+alert("Payment Update Error: "+error.message);
+return;
+}
+
+alert("Payment Status Updated: "+status);
+await loadOrders();
 }
 
 async function downloadFile(id){
